@@ -16,11 +16,11 @@ const registerUser = asynchandler( async (req, res) => {
     // return res
 
 
-    const {fullName, email, username, password } = req.body
+    const {fullname, email, username, password } = req.body
     //console.log("email: ", email);
-
+    console.log(req.body)
     if (
-        [fullName, email, username, password].some((field) => field?.trim() === "")
+        [fullname, email, username, password].some((field) => field?.trim() === "")
     ) {
         throw new apierror(400, "All fields are required")
     }
@@ -56,7 +56,7 @@ const registerUser = asynchandler( async (req, res) => {
    
 
     const user = await User.create({
-        fullName,
+        fullname,
         avatar: avatar.url,
         coverImage: coverImage?.url || "",
         email, 
