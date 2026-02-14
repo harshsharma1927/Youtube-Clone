@@ -1,6 +1,7 @@
 {
   "name": "youtube-clone",
   "version": "1.0.0",
+  "type": "module",
   "main": "index.js",
   "dependencies": {
     "accepts": "^2.0.0",
@@ -148,7 +149,7 @@
     "xtend": "^4.0.2"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "nodemon -r dotenv/config --experimental-json-modules src/index.js"
   },
   "keywords": [],
   "author": "",
